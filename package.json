@@ -14,12 +14,23 @@
     "install:git-hooks": "bun scripts/install-git-hooks.ts",
     "lint:ast": "bunx @ast-grep/cli scan && bunx @ast-grep/cli test",
     "knip": "knip",
-    "check": "bun run typecheck && bun run knip && bun run lint:ast && bun run fmt:check"
+    "check": "bun run typecheck && bun run knip && bun run lint:ast && bun run fmt:check",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "test:a11y": "vitest run --config vitest.storybook.config.ts",
+    "report:a11y": "bun scripts/generate-a11y-report.ts"
   },
   "devDependencies": {
     "@ast-grep/cli": "^0.51.4",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/addon-vitest": "^11.1.0",
+    "@storybook/html-vite": "^11.1.0",
+    "@vitest/browser-playwright": "^5.1.2",
     "knip": "^6.58.0",
+    "playwright": "^1.66.1",
     "prettier": "^3.3.0",
+    "storybook": "^11.1.0",
     "typescript": "^5.6.0",
     "vite": "^6.0.0",
     "vitest": "^5.1.2"
