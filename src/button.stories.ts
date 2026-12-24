@@ -9,3 +9,5 @@ const meta: Meta<{ label: string }> = {
 export default meta;
 
 export const Default: StoryObj<{ label: string }> = {};
+
+export const Bad: StoryObj<{ label: string }> = { args: { label: "" } };
