@@ -59,10 +59,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - run: bun install --frozen-lockfile
-      - run: bun run build
+      - run: bun run build:app
       - run: bun run test
-  storybook_build:
-    name: Storybook Build
+  docs_build:
+    name: Storybook and Accessibility Build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -74,8 +74,6 @@ jobs:
       - if: steps.scope.outputs.run == 'true'
         run: bun install --frozen-lockfile
       - if: steps.scope.outputs.run == 'true'
-        run: bun run build-storybook
-      - if: steps.scope.outputs.run == 'true'
         run: bunx playwright install --with-deps chromium
       - if: steps.scope.outputs.run == 'true'
-        run: bun run test:a11y
+        run: bun run build:docs
