@@ -16,6 +16,7 @@ A throwaway demo app used to test the repo-onboarding skills. It is deliberately
 ## Quick Start Commands
 
 - **Dev**: `bun run dev`
+- **Build**: `bun run build` (app + Storybook + a11y report; app only: `bun run build:app`)
 - **Type check**: `bun run typecheck`
 - **Format**: `bun run fmt` (check only: `bun run fmt:check`)
 - **Tests**: `bun run test` (single file: `bunx vitest run src/math.test.ts`)
@@ -44,4 +45,4 @@ worktree or without install scripts run `bun run install:git-hooks`. The pre-com
 files and skips any file with unstaged edits. CI repeats the format check.
 
 ## UI
-New UI needs stories and must pass `bun run test:a11y`.
+New UI needs stories and must pass `bun run test:a11y`. `docs/storybook` and `docs/accessibility` are generated: never hand-edit; refresh with `bun run build:docs`.
