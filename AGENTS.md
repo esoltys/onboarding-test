@@ -17,7 +17,7 @@ A throwaway demo app used to test the repo-onboarding skills. It is deliberately
 
 - **Dev**: `bun run dev`
 - **Type check**: `bun run typecheck`
-- **Format**: `bun run format` (check only: `bun run format:check`)
+- **Format**: `bun run fmt` (check only: `bun run fmt:check`)
 - **Tests**: `bun run test` (single file: `bunx vitest run src/math.test.ts`)
 - **Dependency audit**: `bun audit`
 
@@ -37,3 +37,8 @@ Weekly Dependabot PRs are consolidated into one PR by the `esoltys-skills:depend
 
 - Creating issues and PRs: [docs/ISSUES_AND_PRS.md](docs/ISSUES_AND_PRS.md)
 - Priority and Status live on the GitHub Project, never labels: [docs/ISSUE_PRIORITY.md](docs/ISSUE_PRIORITY.md)
+
+## Git Hooks
+Hooks install automatically on `bun install` through `prepare` (`scripts/install-git-hooks.ts`); on a fresh
+worktree or without install scripts run `bun run install:git-hooks`. The pre-commit hook formats staged
+files and skips any file with unstaged edits. CI repeats the format check.

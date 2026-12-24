@@ -1,15 +1,30 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
+
+# Staged, added/copied/modified/renamed files matching the given pathspecs.
 staged() { git diff --cached --name-only -z --diff-filter=ACMR -- "$@"; }
-files=()
-while IFS= read -r -d '' f; do
-  case "$f" in *.ts|*.js|*.json|*.md|*.yml|*.yaml|*.html|*.css)
-    # Skip files with unstaged edits: re-adding would sweep them into the commit.
-    if git diff --quiet -- "$f"; then files+=("$f"); else echo "Skipping $f (unstaged changes)" >&2; fi ;;
-  esac
-done < <(staged .)
-if [ ${#files[@]} -gt 0 ]; then
-  bunx prettier --write "${files[@]}"
-  git add -- "${files[@]}"
+
+# Keeps only files without unstaged edits; prints the rest to stderr.
+clean_only() {
+  local f
+  for f in "$@"; do
+    if git diff --quiet -- "$f"; then printf '%s\0' "$f"
+    else echo "Skipping $f (has unstaged changes); run 'bun run fmt'." >&2; fi
+  done
+}
+
+# --- Prettier (ts, js, css, json) --------------------------------------------
+prettier_files=()
+while IFS= read -r -d '' f; do prettier_files+=("$f"); done < <(
+  while IFS= read -r -d '' f; do
+    case "$f" in *.ts|*.js|*.css|*.json) clean_only "$f" ;; esac
+  done < <(staged .)
+)
+if [ ${#prettier_files[@]} -gt 0 ]; then
+  if ! command -v bun >/dev/null 2>&1 || [ ! -d node_modules/prettier ]; then
+    echo "error: bun or node_modules/prettier is missing; run 'bun install'." >&2; exit 1
+  fi
+  bun run prettier --write --log-level warn "${prettier_files[@]}"
+  git add -- "${prettier_files[@]}"
 fi

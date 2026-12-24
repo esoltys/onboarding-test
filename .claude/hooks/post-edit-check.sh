@@ -8,6 +8,6 @@ exec 9>"${TMPDIR:-/tmp}/onboarding-test-post-edit.lock"
 if command -v flock >/dev/null; then flock -n 9 || exit 0; fi
 case "$file" in
   *.ts|*.js|*.json|*.md|*.yml|*.yaml|*.html)
-    timeout 180 bunx prettier --check "$file" 2>&1 | tail -30 ;;
+    timeout 180 bun run prettier --check "$file" 2>&1 | tail -30 ;;
 esac
 exit 0

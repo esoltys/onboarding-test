@@ -8,9 +8,10 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "install:git-hooks": "git config core.hooksPath .githooks"
+    "fmt": "prettier --write .",
+    "fmt:check": "prettier --check .",
+    "prepare": "bun run install:git-hooks",
+    "install:git-hooks": "bun scripts/install-git-hooks.ts"
   },
   "devDependencies": {
     "prettier": "^3.3.0",
