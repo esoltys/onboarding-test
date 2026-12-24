@@ -42,3 +42,6 @@ Weekly Dependabot PRs are consolidated into one PR by the `esoltys-skills:depend
 Hooks install automatically on `bun install` through `prepare` (`scripts/install-git-hooks.ts`); on a fresh
 worktree or without install scripts run `bun run install:git-hooks`. The pre-commit hook formats staged
 files and skips any file with unstaged edits. CI repeats the format check.
+
+## UI
+New UI needs stories and must pass `bun run test:a11y`.

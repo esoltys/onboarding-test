@@ -1,3 +1,5 @@
 * text=auto eol=lf
 .githooks/* text eol=lf
 *.sh text eol=lf
+docs/storybook/** linguist-generated=true
+docs/accessibility/** linguist-generated=true

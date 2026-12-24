@@ -1,0 +1,33 @@
+name: Publish Storybook
+on:
+  push:
+    branches: ["main"]
+    paths:
+      [
+        "src/**",
+        ".storybook/**",
+        "package.json",
+        "bun.lock",
+        "vite.config.*",
+        "scripts/publish-to-docs.sh",
+        "scripts/generate-a11y-report.ts",
+        ".github/workflows/storybook-publish.yml",
+      ]
+  workflow_dispatch:
+concurrency:
+  group: storybook-publish
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  publish:
+    name: Build and publish Storybook
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - run: bun install --frozen-lockfile
+      - run: bun run build-storybook
+      - run: |
+          bash scripts/publish-to-docs.sh storybook-static docs/storybook "storybook: publish ${GITHUB_SHA::8}"

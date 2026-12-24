@@ -4,3 +4,6 @@ storybook-static
 debug-storybook.log
 .env
 *.log
+storybook-static
+debug-storybook.log
+a11y-report
