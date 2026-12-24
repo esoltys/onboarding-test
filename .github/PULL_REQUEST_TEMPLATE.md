@@ -10,7 +10,7 @@
 
 - [ ] `bun run typecheck`
 - [ ] `bun run test`
-- [ ] `bun run format:check`
+- [ ] `bun run fmt:check`
 - [ ] Manually verified (describe)
 
 ## Screenshots

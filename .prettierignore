@@ -1,3 +1,9 @@
 node_modules
 dist
+storybook-static/
 bun.lock
+*.md
+*.html
+.claude
+docs/storybook/
+docs/accessibility/
