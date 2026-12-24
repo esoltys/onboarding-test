@@ -1,0 +1,14 @@
+id: no-console-log
+snapshots:
+  console.log("debug");:
+    labels:
+      - source: console.log("debug")
+        style: primary
+        start: 0
+        end: 20
+  "console.log(a, b);":
+    labels:
+      - source: console.log(a, b)
+        style: primary
+        start: 0
+        end: 17

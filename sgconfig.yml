@@ -1,0 +1,6 @@
+# Structural lint rules that enforce the invariants named in AGENTS.md.
+# Run with `<pm> run lint:ast` (scan the tree, then run each rule's tests).
+ruleDirs:
+  - ast-grep/rules
+testConfigs:
+  - testDir: ast-grep/rule-tests
