@@ -1,0 +1,14 @@
+id: no-console-log
+language: TypeScript
+severity: error
+message: Don't call console.log in application code; use the project logger.
+note: |
+  Example rule. Replace it with a rule for a real invariant from AGENTS.md
+  and name that rule there. A justified exception goes on the line above as
+  `// ast-grep-ignore: no-console-log - <reason>`.
+files:
+  - src/**
+ignores:
+  - "**/*.test.ts"
+rule:
+  pattern: console.log($$$ARGS)

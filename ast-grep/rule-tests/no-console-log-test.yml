@@ -1,0 +1,7 @@
+id: no-console-log
+valid:
+  - logger.info("ready");
+  - console.error("failed");
+invalid:
+  - console.log("debug");
+  - console.log(a, b);
